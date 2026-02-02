@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+
+<header class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge text-bg-light border">Logistique • Industrie • Maintenance</span>
+        <h1 class="display-5 fw-bold mt-3">Emploi local, rapide, clair.</h1>
+        <p class="lead text-muted mt-3">
+          {{ site.tagline }} autour de <strong>{{ site.city }}</strong>.
+          Candidats : trouve des offres adaptées. Employeurs : publie une offre et reçois des candidats.
+        </p>
+
+        <div class="d-flex gap-2 mt-4">
+          <a class="btn btn-primary btn-lg" href="/services">Voir les services</a>
+          <a class="btn btn-outline-dark btn-lg" href="/contact">Nous contacter</a>
+        </div>
+
+        <div class="row mt-4 g-3">
+          <div class="col-6 col-md-4">
+            <div class="kpi">
+              <div class="kpi-num">+200</div>
+              <div class="kpi-label">offres / mois</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="kpi">
+              <div class="kpi-num">24/7</div>
+              <div class="kpi-label">accessible</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="kpi">
+              <div class="kpi-num">Local</div>
+              <div class="kpi-label">Mulhouse & alentours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-2">Comment ça marche ?</h5>
+            <ol class="text-muted mb-0">
+              <li>Tu choisis un métier (cariste, préparateur, opérateur, maintenance…)</li>
+              <li>Tu reçois des offres adaptées à ta zone</li>
+              <li>Tu postules rapidement avec un message clair</li>
+            </ol>
+            <div class="alert alert-light border mt-3 mb-0">
+              Astuce : sur Telegram, tu peux chercher par mot-clé et par ville.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <div>
+        <h2 class="fw-bold mb-1">Nos services</h2>
+        <p class="text-muted mb-0">Une approche simple : des offres + de l’orientation + un canal rapide.</p>
+      </div>
+      <a class="link-primary" href="/services">Détails →</a>
+    </div>
+
+    <div class="row g-3">
+      {% for s in services %}
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body p-4">
+            <h5 class="fw-bold">{{ s.title }}</h5>
+            <p class="text-muted">{{ s.desc }}</p>
+            <ul class="mb-0">
+              {% for b in s.bullets %}
+              <li>{{ b }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <h2 class="fw-bold">Objectif</h2>
+        <p class="text-muted mb-0">
+          Aider les jeunes du secteur {{ site.city }} à trouver un job en logistique & industrie,
+          et permettre aux employeurs de trouver vite des candidats.
+        </p>
+      </div>
+      <div class="col-lg-5">
+        <div class="cta card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h5 class="fw-bold">Tu veux tester ?</h5>
+            <p class="text-muted">Écris-nous et on t’envoie la marche à suivre.</p>
+            <a class="btn btn-dark w-100" href="/contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
